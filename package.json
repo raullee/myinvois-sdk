@@ -1,0 +1,45 @@
+{
+  "name": "myinvois-sdk",
+  "version": "0.1.0",
+  "description": "Thin, typed, dependency-free TypeScript SDK for Malaysia's MyInvois (LHDN) e-invoicing rail: build a UBL 2.1 document, validate it against MyInvois CTC requirements offline, hash it, and submit it to the LHDN API.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "example:validate": "node --experimental-strip-types examples/validate-offline.ts"
+  },
+  "keywords": [
+    "myinvois",
+    "lhdn",
+    "e-invoice",
+    "e-invoicing",
+    "malaysia",
+    "ubl",
+    "tax",
+    "compliance",
+    "ctc"
+  ],
+  "author": "Raul Lee Bhaskaran (Axon Avenue PLT)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/raullee/myinvois-sdk.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
